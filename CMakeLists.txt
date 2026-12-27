@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.15)
+# Modified by Signals & Sorcery on 2026-12-27:
+# Added OBXF_BUILD_WASM option to compile the headless OB-Xf SynthEngine to WebAssembly without JUCE.
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
@@ -42,6 +44,17 @@ option(ENABLE_TSAN "Enable Thread Sanitizer" OFF)
 option(COPY_PLUGIN_AFTER_BUILD "Copy plugin after build is complete" OFF)
 option(OBXF_IOS_DISABLE_CODESIGN "Disable Xcode code signing for iOS targets" ON)
 option(OBXF_BUILD_PYTHON_BINDINGS "Build OB-Xf Python bindings" OFF)
+option(OBXF_BUILD_WASM "Build headless OB-Xf WebAssembly engine without JUCE" OFF)
+
+if(OBXF_BUILD_WASM)
+    add_subdirectory(libs/fmt EXCLUDE_FROM_ALL)
+    add_library(simde INTERFACE)
+    target_include_directories(simde INTERFACE libs/simde)
+    add_subdirectory(libs/sst/sst-cpputils EXCLUDE_FROM_ALL)
+    add_subdirectory(libs/sst/sst-basic-blocks EXCLUDE_FROM_ALL)
+    add_subdirectory(src/obxf-wasm)
+    return()
+endif()
 
 set(OBXF_IOS_DEVELOPMENT_TEAM "" CACHE STRING "Apple Developer Team ID for iOS signing")
 
