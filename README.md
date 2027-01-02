@@ -1,3 +1,8 @@
+> **This is a fork of [OB-Xf](https://github.com/surge-synthesizer/OB-Xf) that adds a headless WebAssembly build** of the
+> synthesizer for AudioWorklet hosts, under the same GPL-3.0 licence. It is not affiliated with or endorsed by Surge Synth Team
+> or Oberheim. How to build it, and what it is made from: [SOURCE.md](SOURCE.md). Everything below is the original project's
+> README.
+
 # About
 
 OB-Xf is a continuation of the last open source version of OB-Xd by [2DaT](https://github.com/2DaT/Obxd) and later
